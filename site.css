@@ -656,3 +656,5 @@ header.nav .navhub>svg:first-child{width:16px;height:16px}
 /* 全站：标题按行均分，避免最后一行只剩一两个字；正文避免孤字 */
 h1,h2,h3,h4,.t,.nm,.feat h2,.card h3,.hwc .nm{text-wrap:balance}
 p,li,.s,.d{text-wrap:pretty}
+.hwc .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(143,166,255,.18),transparent 70%)}
+.hwc .noimg svg.lucide{width:44px;height:44px;color:var(--accent);opacity:.8}
