@@ -66,9 +66,10 @@ const HEADER = active => `
     <a href="papers.html" class="${active==='papers'?'on':''}" data-zh="论文与报告" data-en="Papers"></a>
   </nav>
   <div class="right">
-    <a class="iconbtn" href="https://github.com/syswonder/robonix" aria-label="GitHub"><i data-lucide="github"></i></a>
+    <a class="iconbtn" href="https://github.com/syswonder/robonix" aria-label="GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
     <a class="iconbtn osredm" href="https://www.gitlink.org.cn/syswonder/robonix" aria-label="GitLink（镜像）" title="GitLink（镜像）"><img src="logos/gitlink.png" alt="GitLink"></a>
     <a class="iconbtn osredm" href="https://www.osredm.com/syswonder/robonix" title="红山开源（镜像）" aria-label="红山开源（镜像）"><img src="logos/osreadm_.svg" alt="红山开源"></a>
+    <button class="iconbtn menu" onclick="document.body.classList.toggle('navopen')" aria-label="menu"><i data-lucide="menu"></i></button>
     <button class="iconbtn theme" onclick="toggleTheme()" aria-label="theme"></button>
     <button class="iconbtn lang" onclick="toggleLang()" aria-label="language"></button>
     <a class="btn dark sm" href="https://book.robonix.ai/"><span data-zh="快速开始" data-en="Get Started"></span><i data-lucide="arrow-right"></i></a>
@@ -84,7 +85,7 @@ const FOOTER = `
     <div><h4 data-zh="资源" data-en="Resources"></h4>
       <a href="https://book.robonix.ai/" data-zh="文档" data-en="Documentation"></a><a href="https://packages.robonix.ai/" data-zh="包目录" data-en="Package Catalog"></a><a href="https://ci-reports.robonix.ai/" data-zh="CI 报告" data-en="CI Reports"></a><a href="https://github.com/syswonder/template-rbnx" data-zh="模板仓库" data-en="Template Repository"></a></div>
     <div><h4 data-zh="社区" data-en="Community"></h4>
-      <a href="https://github.com/syswonder/robonix"><i data-lucide="github"></i><span>GitHub</span></a><a href="https://www.gitlink.org.cn/syswonder/robonix"><i data-lucide="git-branch"></i><span>Gitlink</span></a><a href="https://github.com/syswonder/robonix/discussions"><i data-lucide="message-circle"></i><span data-zh="讨论区" data-en="Discussions"></span></a><a href="https://syswonder.org/"><i data-lucide="users"></i><span data-zh="矽望社区" data-en="Syswonder Community"></span></a></div>
+      <a href="https://github.com/syswonder/robonix"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a href="https://www.gitlink.org.cn/syswonder/robonix"><i data-lucide="git-branch"></i><span>Gitlink</span></a><a href="https://github.com/syswonder/robonix/discussions"><i data-lucide="message-circle"></i><span data-zh="讨论区" data-en="Discussions"></span></a><a href="https://syswonder.org/"><i data-lucide="users"></i><span data-zh="矽望社区" data-en="Syswonder Community"></span></a></div>
   </div>
   <div class="copy">© 2026 Syswonder Community</div>
 </div></footer>`;

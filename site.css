@@ -665,3 +665,55 @@ p,li,.s,.d{text-wrap:pretty}
 .navhub{white-space:nowrap}
 .btn{white-space:nowrap}
 .nav nav a,.nav nav span{white-space:nowrap}.nav nav{flex-wrap:nowrap;min-width:0}
+/* Repository icons share one box so GitHub, GitLink and OSredM line up. */
+svg.gh{width:18px;height:18px;flex:none;display:block}
+.btn img.bi,.btn svg.gh{width:18px;height:18px;object-fit:contain}
+.nav .iconbtn svg.gh,.nav .iconbtn.osredm img{width:20px;height:20px;object-fit:contain}
+/* Header: drop secondary items as width shrinks, then fold the links into a menu. */
+.nav .iconbtn.menu{display:none}
+.nav .right{flex:none}
+@media (max-width:1240px){.nav .right .btn.sm{display:none}}
+@media (max-width:1080px){.nav .right .iconbtn.osredm{display:none}}
+@media (max-width:960px){
+  .nav .iconbtn.menu{display:inline-flex}
+  .nav nav{display:none}
+  body.navopen .nav nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+  body.navopen .nav nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .nav .wrap{position:relative}
+}
+@media (max-width:760px){
+  .hero .ctas,.hero .btns{flex-wrap:wrap}
+}
+.ctas{flex-wrap:wrap}
+@media (max-width:960px){
+  header.nav nav{display:none}
+  body.navopen header.nav nav{display:flex}
+  .hero .wrap.hgrid,body.home .hero .wrap.hgrid{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:120px;min-height:0}
+}
+@media (max-width:760px){
+  .topbar .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .topbar .mo{flex:none;white-space:nowrap}
+  header.nav .right{gap:2px}
+  .wrap{padding-left:20px;padding-right:20px}
+}
+/* Demo: cinema player with a thumbnail playlist. */
+.demo{grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.demo .player{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px -40px rgba(80,110,255,.45)}
+.demo .player video{border-radius:0}
+.demo .now{display:flex;align-items:baseline;gap:14px;padding:16px 20px;background:var(--bg2);border-top:1px solid var(--line)}
+.demo .now span{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent)}
+.demo .now b{font-size:17px;font-weight:600;color:var(--ink)}
+.demo ul{border:0;display:flex;flex-direction:column;gap:6px;max-height:calc((100vw - 0px) * 0);max-height:none}
+.demo li{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);overflow:hidden;transition:border-color .2s,background .2s}
+.demo li:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.demo li.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg2))}
+.demo li .th{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.demo li .th img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.demo li .th em{position:absolute;right:4px;bottom:4px;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#fff;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:3px}
+.demo li .th svg.lucide{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);color:#fff;fill:#fff}
+.demo li .tx{font-size:14px;line-height:1.45;color:var(--ink2)}
+.demo li.on .tx{color:var(--ink);font-weight:500}
+.demo li .tx span{display:block;width:auto;padding:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink3)}
+.demo li .pg{position:absolute;left:0;right:0;bottom:0;height:2px}
+.demo li .pg i{display:block;height:100%;width:0;background:var(--accent)}
+@media (max-width:960px){.demo{grid-template-columns:minmax(0,1fr)}}
