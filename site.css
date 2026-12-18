@@ -664,3 +664,4 @@ p,li,.s,.d{text-wrap:pretty}
 .btn img.bi{width:18px;height:18px;object-fit:contain}
 .navhub{white-space:nowrap}
 .btn{white-space:nowrap}
+.nav nav a,.nav nav span{white-space:nowrap}.nav nav{flex-wrap:nowrap;min-width:0}
