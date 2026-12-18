@@ -67,8 +67,8 @@ const HEADER = active => `
   </nav>
   <div class="right">
     <a class="iconbtn" href="https://github.com/syswonder/robonix" aria-label="GitHub"><i data-lucide="github"></i></a>
-    <a class="iconbtn osredm" href="https://www.gitlink.org.cn/syswonder/robonix" aria-label="GitLink 镜像" title="GitLink 镜像"><img src="logos/gitlink.png" alt="GitLink"></a>
-    <a class="iconbtn osredm" href="https://www.osredm.com/syswonder/robonix" title="红山开源镜像" aria-label="红山开源镜像"><img src="logos/osreadm_.svg" alt="红山开源"></a>
+    <a class="iconbtn osredm" href="https://www.gitlink.org.cn/syswonder/robonix" aria-label="GitLink（镜像）" title="GitLink（镜像）"><img src="logos/gitlink.png" alt="GitLink"></a>
+    <a class="iconbtn osredm" href="https://www.osredm.com/syswonder/robonix" title="红山开源（镜像）" aria-label="红山开源（镜像）"><img src="logos/osreadm_.svg" alt="红山开源"></a>
     <button class="iconbtn theme" onclick="toggleTheme()" aria-label="theme"></button>
     <button class="iconbtn lang" onclick="toggleLang()" aria-label="language"></button>
     <a class="btn dark sm" href="https://book.robonix.ai/"><span data-zh="快速开始" data-en="Get Started"></span><i data-lucide="arrow-right"></i></a>
