@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0b1430"/>
+  <rect x="0" y="0" width="960" height="12" fill="#f2b441"/>
+  <g fill="none" stroke="rgba(160,180,255,.14)">
+    <path d="M0 420 Q240 360 480 400 T960 380"/><path d="M0 450 Q240 390 480 430 T960 410"/><path d="M0 480 Q240 420 480 460 T960 440"/>
+  </g>
+  <g transform="translate(80 120) scale(4)" fill="none" stroke="#f2b441" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+  </g>
+  <text x="80" y="290" fill="#ffffff" font-family="DM Sans, Noto Sans SC, sans-serif" font-size="40" font-weight="600">Robonix</text>
+  <text x="80" y="350" fill="#ffffff" font-family="Noto Sans SC, DM Sans, sans-serif" font-size="46" font-weight="600">具身智能开源创新激励计划</text>
+  <text x="80" y="400" fill="#c8d1e8" font-family="Noto Sans SC, DM Sans, sans-serif" font-size="22">让机器人从真实问题出发，创造可以共享的价值。</text>
+</svg>

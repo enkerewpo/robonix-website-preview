@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News — Robonix</title><link rel="stylesheet" href="site.css?v=1797564401"></head>
+<body>
+<div id="top"></div>
+<div class="wrap"><div class="art" id="art"></div></div>
+<div id="bottom"></div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="common.js?v=1797564401"></script>
+<script src="articles.js?v=1797564401"></script>
+<script>
+const id=new URLSearchParams(location.search).get('id'), n=NEWS.find(x=>x.id===id)||NEWS[0];
+function body(){
+  const a=ARTICLES[n.id], src=a?`<p class="src"><a href="${a.src}" target="_blank" rel="noopener">${L({zh:'原文：',en:'Original: '})}${a.title}</a></p>`:'';
+  if(a&&a.blocks) return `<div class="body">${a.blocks.map(b=>b.img?`<img src="${b.img}" alt="" loading="lazy">`:b.h?`<h2>${b.p}</h2>`:`<p>${b.p}</p>`).join('')}${src}</div>`;
+  const cover=n.img?`<img class="cov" src="${n.img}" alt="">`:'';
+  if(a&&a.html) return `${cover}<div class="body md">${a.html}${src}</div>`;
+  return `${n.fig?'':cover}<div class="body"><p>${L(n.s)}</p>${n.fig?`<img src="${n.fig}" alt="">`:''}${n.pdf?`<iframe class="pdf" src="${n.pdf}"></iframe>`:''}</div>`;
+}
+function render(){
+  const more=NEWS.filter(x=>x!==n).slice(0,4);
+  document.title=L(n.t)+' — Robonix';
+  document.getElementById('art').innerHTML=`<div>
+    <div class="crumb"><a href="news.html">${L({zh:'新闻',en:'News'})}</a> / ${L(CATS[n.cat])}</div>
+    <h1>${L(n.t)}</h1><div class="meta">${n.date}</div>
+    ${body()}</div>
+    <aside><div class="g"><h4>${L({zh:'参考链接',en:'References'})}</h4>${(n.links||[]).map(l=>`<a href="${l.u}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${L(l.t)}</a>`).join('')}</div>
+    <div class="g"><h4>${L({zh:'更多新闻',en:'More news'})}</h4>${more.map(m=>`<a href="news-item.html?id=${m.id}">${L(m.t)}</a>`).join('')}</div></aside>`;
+}
+document.addEventListener('langchange',render);
+mountChrome('news'); render();
+</script>
+</body></html>
