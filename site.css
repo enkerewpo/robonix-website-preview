@@ -653,3 +653,6 @@ header.nav .navhub>svg:first-child{width:16px;height:16px}
 .ctacard .in{max-width:880px}
 .ctacard h2{text-wrap:balance}
 .ctacard p{max-width:640px}
+/* 全站：标题按行均分，避免最后一行只剩一两个字；正文避免孤字 */
+h1,h2,h3,h4,.t,.nm,.feat h2,.card h3,.hwc .nm{text-wrap:balance}
+p,li,.s,.d{text-wrap:pretty}
