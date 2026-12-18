@@ -663,3 +663,4 @@ p,li,.s,.d{text-wrap:pretty}
 .art .body .irow img[style*="width:min"]{flex:none}
 .btn img.bi{width:18px;height:18px;object-fit:contain}
 .navhub{white-space:nowrap}
+.btn{white-space:nowrap}
