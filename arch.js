@@ -11,7 +11,7 @@ const SUMMARY = {
   atlas:{en:'Capability catalog',zh:'能力目录'}, nexus:{en:'High-performance transport',zh:'高性能通信'},
   chronos:{en:'Clock · timestamp alignment',zh:'时钟 · 时间对齐'}, scribe:{en:'Structured system logs',zh:'结构化系统日志'},
   soma:{en:'Body state · hardware primitives (motion, sensing, voice) · skills (classic control, VLA)',zh:'本体状态 · 硬件原语（运动控制、传感读取、语音采集） · 技能（传统控制算法、VLA）'},
-  customServices:{en:'Scene-specific services · external hardware adapters',zh:'部署场景的自定义服务 · 外部硬件接口（如电梯）'}
+  customServices:{en:'Custom services for each deployment, such as navigation and speech',zh:'面向部署场景的自定义服务，如导航、语音交互等'}
 };
 const FLOWS = [
   ['user','liaison',{en:'intent',zh:'意图'},0],['liaison','pilot',{en:'task',zh:'任务'},-4],['pilot','liaison',{en:'feedback',zh:'反馈'},4],
@@ -29,7 +29,7 @@ const renderArch = (() => {
   };
   const hardwareIcons = ['car-front', 'camera', 'radar', 'hand', 'volume-2', 'mic'];
   const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
-  let selected = 'pilot', principle = 0, pinned = false;
+  let selected = null, principle = 0;
   const resize = new ResizeObserver(entries => {
     const scroll = entries[0].target.closest('.ar-scroll');
     const map = scroll.querySelector('.ar-map');
@@ -132,11 +132,13 @@ const renderArch = (() => {
     });
   }
 
-  function showModule(root, id, inspecting) {
+  function showModule(root, id) {
+    selected = id;
+    root.querySelector('.ar-layout').classList.toggle('inspect', !!id);
     const node = ARCH.nodes[id];
     const map = root.querySelector('.ar-map');
     const related = new Set([id]);
-    map.classList.toggle('ar-inspecting', inspecting);
+    map.classList.toggle('ar-inspecting', !!id);
     const paths = map.querySelectorAll('.ar-lines > path');
     const labels = map.querySelectorAll('.ar-label');
     FLOWS.forEach(([a,b],i) => {
@@ -148,12 +150,18 @@ const renderArch = (() => {
     });
     for (const part of map.querySelectorAll('[data-part]')) {
       const key = part.dataset.part;
-      part.classList.toggle('ar-muted', !related.has(key));
+      part.classList.toggle('ar-muted', !!id && !related.has(key));
       part.classList.toggle('ar-selected', key === id);
-      if (ARCH.nodes[key]) part.setAttribute('aria-pressed', key === selected);
+      if (ARCH.nodes[key]) part.setAttribute('aria-pressed', key === id);
     }
     const panel = root.querySelector('.ar-detail');
-    if (panel.dataset.id === id) return;
+    if (!id) {
+      delete panel.dataset.id;
+      panel.innerHTML = `<h3>${icon('network')}${L({zh:'架构概览',en:'Overview'})}</h3>
+        <p>${L({zh:'Liaison 接收用户请求，Pilot 结合场景状态制定方案，Executor 负责执行。Sentinel 监控执行过程。',en:'Liaison receives requests. Pilot uses scene state to plan, Executor runs the plan, and Sentinel monitors execution.'})}</p>
+        <p class="ar-hint">${L({zh:'点击模块查看职责和相关连线，点击图中空白处返回全图。',en:'Select a module to see its role and connections. Click empty space in the diagram to return to the overview.'})}</p>`;
+      return;
+    }
     panel.dataset.id = id;
     panel.innerHTML = `<h4>${L({en:'Module',zh:'模块'})}</h4>
       <h3>${icon(icons[id])}${node.label}</h3>
@@ -212,22 +220,21 @@ const renderArch = (() => {
     });
     selectTab(principle);
     const map = root.querySelector('.ar-map');
-    for (const button of map.querySelectorAll('button')) {
-      const id = button.dataset.part;
-      button.onpointerenter = e => {
-        if (e.pointerType === 'mouse') showModule(root,id,true);
-      };
-      button.onpointerleave = () => showModule(root,selected,pinned);
-      button.onfocus = () => showModule(root,id,true);
-      button.onblur = () => showModule(root,selected,pinned);
-      button.onclick = () => {
-        pinned = selected !== id || !pinned;
-        selected = id;
-        root.querySelector('.ar-layout').classList.toggle('inspect',pinned);
-        showModule(root,id,pinned);
-      };
-    }
-    showModule(root,selected,pinned);
+    // Only deliberate activation changes the diagram and its description.
+    map.onclick = event => {
+      const part = event.target.closest('[data-part]');
+      if (part && !part.matches('button')) return;
+      const id = part?.dataset.part ?? null;
+      if (id || selected) showModule(root, id === selected ? null : id);
+    };
+    root.onkeydown = event => {
+      if (event.key === 'Escape' && selected) {
+        const button = map.querySelector('.ar-selected');
+        showModule(root, null);
+        button.focus({preventScroll:true});
+      }
+    };
+    showModule(root,selected);
     resize.observe(map);
     resize.observe(scroll);
   }

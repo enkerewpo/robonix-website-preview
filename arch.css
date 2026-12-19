@@ -153,6 +153,9 @@ html[data-theme=dark] #arch {
   color: var(--accent);
   flex: none;
 }
+@media (hover:hover) {
+  #arch button.ar-box:not(.ar-selected):hover { border-color: var(--accent); }
+}
 #arch .ar-selected {
   background-color: var(--ar-highlight);
   border-color: var(--accent);
@@ -234,7 +237,7 @@ html[data-theme=dark] #arch {
 /* Module inspector */
 #arch .ar-detail {
   position: sticky;
-  top: 24px;
+  top: 80px;
   background: var(--ar-paper);
   padding: 26px;
   border: 1px solid var(--line);
@@ -250,6 +253,8 @@ html[data-theme=dark] #arch {
   line-height: 1.25;
   margin: 14px 0;
 }
+#arch .ar-detail h3:first-child { margin-top: 0; }
+#arch .ar-detail .ar-hint { font-size: 14px; color: var(--ink2); margin-bottom: 0; }
 #arch .ar-detail h3 svg { width: 28px; height: 28px; }
 #arch .ar-detail p {
   color: var(--ink2);
@@ -311,5 +316,5 @@ html[data-theme=dark] #arch {
   #arch .ar-scroll:not(.expanded) .ar-map{transform:scale(var(--fit,1))}
   #arch .ar-scroll:not(.expanded) .ar-stage{height:var(--fit-height)}
   #arch .ar-detail{display:none}
-  #arch .ar-layout:has(.expanded) .ar-detail,#arch .ar-layout.inspect .ar-detail{display:block}
+  #arch .ar-layout.inspect .ar-detail{display:block}
 }
