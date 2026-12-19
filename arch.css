@@ -297,3 +297,19 @@ html[data-theme=dark] #arch {
 @media (prefers-reduced-motion: reduce) {
   #arch *, #arch.rv { transition: none; }
 }
+
+/* Fit the entire diagram before offering a full-size view. */
+.ar-switch{display:none}
+@media(max-width:800px){
+  #arch .ar-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #arch .ar-tabs button{white-space:normal;padding:10px 4px;font-size:14px;line-height:1.35}
+  #arch .ar-switch{display:block;color:var(--accent);background:none;border:0;padding:8px 0;margin:-12px 0 8px;font-size:14px}
+  #arch .ar-detail{padding:18px}
+  #arch .ar-scroll:not(.expanded){overflow:clip}
+  #arch .ar-stage{container-type:inline-size;width:960px}
+  #arch .ar-scroll .ar-map{width:960px;transform-origin:top left}
+  #arch .ar-scroll:not(.expanded) .ar-map{transform:scale(var(--fit,1))}
+  #arch .ar-scroll:not(.expanded) .ar-stage{height:var(--fit-height)}
+  #arch .ar-detail{display:none}
+  #arch .ar-layout:has(.expanded) .ar-detail,#arch .ar-layout.inspect .ar-detail{display:block}
+}

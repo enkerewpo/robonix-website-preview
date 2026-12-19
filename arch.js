@@ -30,7 +30,14 @@ const renderArch = (() => {
   const hardwareIcons = ['car-front', 'camera', 'radar', 'hand', 'volume-2', 'mic'];
   const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
   let selected = 'pilot', principle = 0, pinned = false;
-  const resize = new ResizeObserver(([entry]) => drawFlows(entry.target));
+  const resize = new ResizeObserver(entries => {
+    const scroll = entries[0].target.closest('.ar-scroll');
+    const map = scroll.querySelector('.ar-map');
+    const fit = Math.min(1,scroll.clientWidth/map.offsetWidth);
+    scroll.style.setProperty('--fit',fit);
+    scroll.style.setProperty('--fit-height',Math.ceil(map.offsetHeight*fit)+'px');
+    drawFlows(map);
+  });
 
   function box(id) {
     const node = ARCH.nodes[id];
@@ -78,15 +85,14 @@ const renderArch = (() => {
   // Read all ports in CSS pixels before writing any paths. The SVG has no scaled viewBox.
   function drawFlows(map) {
     const origin = map.getBoundingClientRect();
+    // Convert rendered coordinates back to SVG units in the fitted view.
+    const scale = origin.width / map.offsetWidth || 1;
     const ports = {};
     for (const el of map.querySelectorAll('[data-part]')) {
       const r = el.getBoundingClientRect();
-      ports[el.dataset.part] = {
-        left: Math.round(r.left - origin.left), right: Math.round(r.right - origin.left),
-        top: Math.round(r.top - origin.top), bottom: Math.round(r.bottom - origin.top),
-        x: fraction => Math.round(r.left - origin.left + r.width * fraction),
-        y: Math.round(r.top - origin.top + r.height / 2)
-      };
+      const x = fraction => Math.round((r.left-origin.left+r.width*fraction)/scale);
+      const y = fraction => Math.round((r.top-origin.top+r.height*fraction)/scale);
+      ports[el.dataset.part] = {left:x(0),right:x(1),top:y(0),bottom:y(1),x,y:y(.5)};
     }
     const paths = map.querySelectorAll('.ar-lines > path');
     const labels = map.querySelectorAll('.ar-label');
@@ -167,10 +173,22 @@ const renderArch = (() => {
         ${ARCH.principles.map((p,i) => `<button type="button" id="ar-tab-${i}" role="tab" aria-controls="ar-desc">${L(p.title)}</button>`).join('')}
       </div>
       <p id="ar-desc" role="tabpanel"></p>
+      <button type="button" class="ar-switch" aria-pressed="false"></button>
       <div class="ar-layout">
-        <div class="ar-scroll">${diagram()}</div>
+        <div class="ar-scroll"><div class="ar-stage">${diagram()}</div></div>
         <aside class="ar-detail" aria-live="polite"></aside>
       </div>`;
+    const switcher = root.querySelector('.ar-switch');
+    const scroll = root.querySelector('.ar-scroll');
+    function setDiagram(expanded) {
+      scroll.classList.toggle('expanded',expanded);
+      switcher.setAttribute('aria-pressed',String(expanded));
+      switcher.textContent = expanded ? L({zh:'缩小至全图',en:'Fit diagram'}) :
+        L({zh:'放大连线图（可左右滑动）',en:'Zoom in (swipe sideways)'});
+      scroll.scrollLeft = 0;
+    }
+    setDiagram(false);
+    switcher.onclick = () => setDiagram(!scroll.classList.contains('expanded'));
     const tabs = root.querySelectorAll('[role=tab]');
     const desc = root.querySelector('#ar-desc');
     function selectTab(index) {
@@ -205,11 +223,13 @@ const renderArch = (() => {
       button.onclick = () => {
         pinned = selected !== id || !pinned;
         selected = id;
+        root.querySelector('.ar-layout').classList.toggle('inspect',pinned);
         showModule(root,id,pinned);
       };
     }
     showModule(root,selected,pinned);
     resize.observe(map);
+    resize.observe(scroll);
   }
   return render;
 })();

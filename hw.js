@@ -15,5 +15,6 @@ function renderHW(){
       <div class="pic">${r.img?`<img src="${r.img}" alt="${t(r.name)}" loading="lazy" decoding="async">`:`<span class="noimg"><i data-lucide="${HWI[r.cat]}"></i></span>`}</div>
       <div class="tx"><div class="mf">${t(r.mf)}</div><div class="nm">${t(r.name)}</div><div class="tk"><i data-lucide="${HWI[r.cat]}"></i>${(r.tags.length?r.tags:[HWF.find(f=>f[0]===r.cat)[1]]).map(L).join(LANG==='zh'?'、':', ')}</div></div>
       <i data-lucide="arrow-up-right" class="go"></i></a>`).join('')}</div>`;
+  pageCards(el.querySelector(".hwg"),4);
 }
 document.addEventListener('langchange',renderHW);

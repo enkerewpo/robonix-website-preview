@@ -58,6 +58,14 @@ const HEADER = active => `
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html"><img src="img/robonix-logo.svg" alt="Robonix"></a>
   <nav>
+    <div class="section-links">
+      <a href="index.html#why" data-zh="解决方案" data-en="Solutions"></a>
+      <a href="index.html#architecture" data-zh="系统架构" data-en="Architecture"></a>
+      <a href="index.html#scenarios" data-zh="应用场景" data-en="Scenarios"></a>
+      <a href="index.html#demo" data-zh="演示视频" data-en="Demos"></a>
+      <a href="index.html#hardware" data-zh="支持的硬件" data-en="Hardware"></a>
+      <a href="index.html#team" data-zh="团队与社区" data-en="Community"></a>
+    </div>
     <a href="https://book.robonix.ai/"><span data-zh="文档" data-en="Docs"></span><i data-lucide="arrow-up-right" class="ext"></i></a>
     <a href="https://packages.robonix.ai/"><span data-zh="软件包目录" data-en="Packages"></span><i data-lucide="arrow-up-right" class="ext"></i></a>
     <a href="https://hub.robonix.ai/" class="navhub"><i data-lucide="cloud"></i><span>Robonix Hub</span><i data-lucide="arrow-up-right" class="ext"></i></a>
@@ -69,7 +77,7 @@ const HEADER = active => `
     <a class="iconbtn" href="https://github.com/syswonder/robonix" aria-label="GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
     <a class="iconbtn osredm" href="https://www.gitlink.org.cn/syswonder/robonix" aria-label="GitLink（镜像）" title="GitLink（镜像）"><img src="logos/gitlink.png" alt="GitLink"></a>
     <a class="iconbtn osredm" href="https://www.osredm.com/syswonder/robonix" title="红山开源（镜像）" aria-label="红山开源（镜像）"><img src="logos/osreadm_.svg" alt="红山开源"></a>
-    <button class="iconbtn menu" onclick="document.body.classList.toggle('navopen')" aria-label="menu"><i data-lucide="menu"></i></button>
+    <button class="iconbtn menu" aria-expanded="false" aria-label="menu"><i data-lucide="menu"></i></button>
     <button class="iconbtn theme" onclick="toggleTheme()" aria-label="theme"></button>
     <button class="iconbtn lang" onclick="toggleLang()" aria-label="language"></button>
     <a class="btn dark sm" href="https://book.robonix.ai/"><span data-zh="快速开始" data-en="Get Started"></span><i data-lucide="arrow-right"></i></a>
@@ -96,6 +104,24 @@ function mountChrome(active){
   applyI18n();
   // 导航栏：滚动后磨砂；首页滚过首屏按钮后才显示右上角“快速开始”
   const h=document.querySelector('header.nav'), hero=document.getElementById('hero');
+  const menu=h.querySelector('.menu');
+  function setMenu(open){
+    document.body.classList.toggle('navopen',open);
+    menu.setAttribute('aria-expanded',String(open));
+  }
+  menu.addEventListener('click',()=>setMenu(!document.body.classList.contains('navopen')));
+  document.addEventListener('click',e=>{
+    if(!menu.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && document.body.classList.contains('navopen')){
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  if(hero){
+    document.querySelectorAll('a[href^="index.html#"]').forEach(a=>a.setAttribute('href',a.hash));
+  }
   const upd=()=>{h.classList.toggle('scrolled',scrollY>8);h.classList.toggle('past',!hero||hero.getBoundingClientRect().bottom<120);};
   addEventListener('scroll',upd,{passive:true}); upd();
 }
